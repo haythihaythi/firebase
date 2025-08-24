@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firebase Auth</title>
+  <link rel="icon" href="image/firebase.svg">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .auth-container {
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      width: 320px;
+      text-align: center;
+    }
+
+    .auth-container h2 {
+      margin-bottom: 20px;
+    }
+
+    .auth-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      font-size: 1em;
+    }
+
+    .auth-container .btn {
+      width: 48%;
+      padding: 12px;
+      margin: 5px 1%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #fff;
+      background: #007bff;
+      transition: 0.3s;
+    }
+
+    .auth-container .btn:hover {
+      background: #0056b3;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Firebase Auth</h2>
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Enter your password">
+    <div>
+      <button class="btn" onclick="signUp()">Sign Up</button>
+      <button class="btn" onclick="login()">Log In</button>
+    </div>
+    <p class="message" id="message">Please enter your credentials</p>
+  </div>
+
+  <script type="module">
+    // Import Firebase SDK
+    import { initializeApp } 
+      from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } 
+      from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+    import { getAnalytics } 
+      from "https://www.gstatic.com/firebasejs/12.1.0/firebase-analytics.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7b5eRcuuXwJx-9djn0eYy-Nefiz3kvno",
+      authDomain: "fir-auth-5e191.firebaseapp.com",
+      projectId: "fir-auth-5e191",
+      storageBucket: "fir-auth-5e191.appspot.com",
+      messagingSenderId: "973104091132",
+      appId: "1:973104091132:web:45bdc760112772e9446c79",
+      measurementId: "G-WC7JKWSS5M"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    try { 
+      getAnalytics(app); 
+    } catch(e) { 
+      console.warn("Analytics not supported locally."); 
+    }
+
+    // Sign Up function
+    window.signUp = function() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      console.log("Signing up:", email);
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          console.log("User signed up:", userCredential.user);
+          const msg = document.getElementById("message");
+          msg.innerText = "Signed up successfully ✅";
+          msg.style.color = "#4CAF50";
+        })
+        .catch((error) => {
+          console.error("Sign up error:", error);
+          const msg = document.getElementById("message");
+          msg.innerText = error.message;
+          msg.style.color = "#ff4d4f";
+        });
+    }
+
+    // Login function
+    window.login = function() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      console.log("Logging in:", email);
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          console.log("User logged in:", userCredential.user);
+          const msg = document.getElementById("message");
+          msg.innerText = "Logged in successfully ✅";
+          msg.style.color = "#4CAF50";
+        })
+        .catch((error) => {
+          console.error("Login error:", error);
+          const msg = document.getElementById("message");
+          msg.innerText = error.message;
+          msg.style.color = "#ff4d4f";
+        });
+    }
+  </script>
+</body>
+</html>

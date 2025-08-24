@@ -1,0 +1,78 @@
+* 
+{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: Arial;
+
+}
+
+body 
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135 deg, blue , green);
+}
+
+.auth-container
+{
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0px 10px 250px gray;
+    text-align: center;
+
+}
+
+.auth-container h2 
+{
+    margin-bottom: 1rem;
+    columns: #3333;
+    font-size: 1.5rem;
+}
+
+.auth-container input 
+{
+    width: 100%;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    border: 1px solid white;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.auth-container input:focus
+{
+    border: 1px solid #4fecfe;
+
+}
+
+.btn 
+{
+     width: 100%;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    border:none;
+    background: #4fecfe;
+    border-radius: 0.5rem;
+    color: whitesmoke;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover{
+    background: #00c6ff;
+
+}
+
+.message
+{
+    color: black;
+    display: none;
+}
+
